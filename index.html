@@ -458,6 +458,46 @@
       margin-bottom: clamp(28px, 4vw, 44px);
     }
 
+    .contact-email {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: clamp(26px, 4vw, 40px);
+    }
+    .email-big {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      font-size: clamp(26px, 5.5vw, 54px);
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: var(--ink);
+      text-decoration: none;
+      transition: color 0.3s var(--ease);
+      word-break: break-word;
+    }
+    .email-big:hover { color: var(--accent); }
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: "Inter", sans-serif;
+      font-weight: 500;
+      font-size: 12.5px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 9px 16px;
+      cursor: pointer;
+      transition: border-color 0.3s var(--ease), color 0.3s var(--ease);
+    }
+    .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .copy-btn.done { border-color: var(--accent); color: var(--accent); }
+    .copy-btn svg { width: 14px; height: 14px; }
+
     .links { display: flex; flex-wrap: wrap; gap: 12px; }
     .btn {
       display: inline-flex;
@@ -679,8 +719,18 @@
       <section class="block" id="contact">
         <div class="sec-label up"><span class="num">06</span><span>Contact</span></div>
         <p class="contact-prompt up">Tell me something interesting. Or just say hi.</p>
+        <div class="contact-email up">
+          <a class="email-big" href="mailto:hello@mathewjk.com">hello@mathewjk.com</a>
+          <button class="copy-btn" id="copyEmail" type="button" aria-label="Copy email address">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="9" y="9" width="11" height="11" rx="2" />
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+            </svg>
+            <span class="copy-label">Copy</span>
+          </button>
+        </div>
         <div class="links up">
-          <a class="btn" href="mailto:mathew@mathewjk.com">
+          <a class="btn" href="mailto:hello@mathewjk.com">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
               <rect x="3" y="5" width="18" height="14" rx="2.5" />
               <path d="M3 7.5l9 6 9-6" stroke-linecap="round" stroke-linejoin="round" />
@@ -700,6 +750,12 @@
               <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
             </svg>
             Instagram
+          </a>
+          <a class="btn" href="Mathew_Joseph_Kayyalackakom.pdf" download="Mathew_Joseph_Kayyalackakom.pdf">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v12M7 11l5 5 5-5M5 21h14" />
+            </svg>
+            Résumé
           </a>
         </div>
       </section>
@@ -841,6 +897,30 @@
       el.style.transitionDelay = (i % 5) * 0.05 + "s";
       io.observe(el);
     });
+
+    // ---------- copy email ----------
+    (function () {
+      const btn = document.getElementById("copyEmail");
+      if (!btn) return;
+      const label = btn.querySelector(".copy-label");
+      const email = "hello@mathewjk.com";
+      const flash = () => {
+        label.textContent = "Copied";
+        btn.classList.add("done");
+        setTimeout(() => { label.textContent = "Copy"; btn.classList.remove("done"); }, 1600);
+      };
+      btn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(email).then(flash).catch(select);
+        } else { select(); }
+        function select() {
+          const r = document.createRange();
+          r.selectNodeContents(document.querySelector(".email-big"));
+          const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+          flash();
+        }
+      });
+    })();
   </script>
 </body>
 </html>
