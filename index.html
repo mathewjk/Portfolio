@@ -205,6 +205,7 @@
       .nav .links{pointer-events:auto;gap:4px;padding:7px}
       .links a{padding:10px 12px}
       .links a .lbl{display:none}
+      .links a.active .lbl{display:inline}
       .links a.cv{margin-left:2px;border:none;color:var(--muted)}
       .links a.cv.active{color:#fff}
       main{padding-bottom:70px}
@@ -274,7 +275,7 @@
               <div class="bar"><i></i><i></i><i></i><span class="url">trackyourbeans.com</span></div>
               <span class="live-badge"><span class="d"></span>Live</span>
               <div class="bento">
-                <figure class="bt wide"><div class="ph tyb"><span class="logo"><img src="tyb-logo.svg" alt=""/></span><span class="pn">Track Your Beans</span></div><figcaption>Dashboard</figcaption></figure>
+                <figure class="bt wide"><div class="ph tyb"><img src="shots/tyb.png" alt="TYB homepage showing the transaction ledger" loading="lazy" style="object-position:top"/></div><figcaption>Homepage &amp; ledger</figcaption></figure>
                 <figure class="bt"><div class="ph tyb"><span class="mini">Phone view</span></div><figcaption>On the go</figcaption></figure>
                 <figure class="bt"><div class="ph tyb"><span class="mini">What-if</span></div><figcaption>Projections</figcaption></figure>
               </div>
@@ -300,8 +301,8 @@
             </div>
             <div class="meta"><span class="num">02</span><span>SaaS · 2024–25</span></div>
             <h3>Making Today</h3>
-            <p class="desc">Productivity app. I ran ops as COO — from launch through support and growth.</p>
-            <span class="chip"><b>1,000+</b> users in launch week</span>
+            <p class="desc">Productivity app. Early team member, then COO: support, analytics and growth.</p>
+            <span class="chip"><b>#1</b> Launch of the Day on Product Hunt</span>
             <div class="cfoot">
               <span class="tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>Product Hunt launch</span>
               <span class="visit">Visit launch <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
@@ -320,7 +321,7 @@
         <p class="personal reveal">Based in Dubai, with roots in Trivandrum. Usually found with a spreadsheet or on a long run.</p>
 
         <div class="tk">
-          <div class="reveal"><div class="g-k">Data</div><div class="chips"><span class="c">SQL</span><span class="c">Snowflake</span><span class="c">Excel</span><span class="c">Python</span></div></div>
+          <div class="reveal"><div class="g-k">Data</div><div class="chips"><span class="c">SQL</span><span class="c">Snowflake</span><span class="c">Excel</span></div></div>
           <div class="reveal"><div class="g-k">Visualisation</div><div class="chips"><span class="c">Power BI</span></div></div>
           <div class="reveal"><div class="g-k">Product &amp; delivery</div><div class="chips"><span class="c">BRDs</span><span class="c">Salesforce</span><span class="c">Notion</span><span class="c">Scrum · PSPO I (in progress)</span></div></div>
           <div class="reveal"><div class="g-k">AI</div><div class="chips"><span class="c">Claude</span><span class="c">Azure AI · AI-300 (in progress)</span></div></div>
@@ -369,7 +370,7 @@
         <p class="ctitle reveal">Let's talk.</p>
         <p class="csub reveal">Open to conversations about data, transformation and product.</p>
         <div class="email-row reveal">
-          <a class="email-big" href="mailto:hello@mathewjk.com">hello@mathewjk.com</a>
+          <a class="email-big" href="mailto:mathew@mathewjk.com">mathew@mathewjk.com</a>
           <button class="copy" id="copyEmail" type="button" aria-label="Copy email">Copy</button>
           <span class="kbd">Press <kbd>C</kbd> to copy</span>
         </div>
@@ -441,7 +442,7 @@
 
     // ---------- copy email (button + press C) ----------
     (function () {
-      var btn = document.getElementById("copyEmail"), email = "hello@mathewjk.com";
+      var btn = document.getElementById("copyEmail"), email = "mathew@mathewjk.com";
       function done(){ btn.textContent = "Copied"; btn.classList.add("done"); setTimeout(function(){ btn.textContent = "Copy"; btn.classList.remove("done"); }, 1600); }
       function copy(){ if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(email).then(done).catch(sel); else sel();
         function sel(){ var r = document.createRange(); r.selectNodeContents(document.querySelector(".email-big")); var s = getSelection(); s.removeAllRanges(); s.addRange(r); done(); } }
