@@ -51,7 +51,7 @@ for (let page = 1; ; page++) {
 
 // 3. Runs only, oldest first, then dedupe (keep the longer of near-simultaneous pairs)
 const runs = activities
-  .filter(a => a.sport_type === "Run" && a.distance > 0)
+  .filter(a => ["Run", "TrailRun", "VirtualRun"].includes(a.sport_type) && a.distance > 0)
   .map(a => ({ t: new Date(a.start_date).getTime(), km: a.distance / 1000, secs: a.moving_time, date: a.start_date_local.slice(0, 10) }))
   .sort((a, b) => a.t - b.t);
 

@@ -50,10 +50,8 @@
     .tlinks a:hover{color:var(--ink)}
     .tlinks a.active{color:var(--teal-ink)}
 
-    /* ---------- glass scrollspy (left, appears on scroll) ---------- */
-    #sidenav{position:fixed;left:16px;top:50%;z-index:50;transform:translateY(-50%) translateX(-14px);opacity:0;pointer-events:none;
-      transition:opacity .4s var(--ease),transform .4s var(--ease)}
-    #sidenav.show{opacity:1;transform:translateY(-50%) translateX(0);pointer-events:auto}
+    /* ---------- nav: top bar only on desktop; bottom icon bar on mobile ---------- */
+    #sidenav{display:none}
     .snav{position:relative;display:flex;flex-direction:column;gap:4px;padding:7px;border-radius:22px;
       background:rgba(255,255,255,.5);backdrop-filter:blur(16px) saturate(1.5);-webkit-backdrop-filter:blur(16px) saturate(1.5);
       box-shadow:0 18px 40px -22px rgba(0,0,0,.4)}
@@ -133,13 +131,10 @@
       border-radius:14px;transition:background .3s var(--ease),transform .3s var(--ease)}
     .xrow:hover{background:var(--surface);transform:translateX(4px)}
     .xlogo{width:46px;height:46px;border-radius:12px;overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none;
-      border:1px solid var(--line);font-weight:700;font-size:13px;letter-spacing:.02em;background:var(--surface)}
-    .xlogo img{width:100%;height:100%;object-fit:contain;padding:7px}
-    .xlogo.et{background:#0b4a6f;color:#fff;font-size:12px}
-    .xlogo.lseg{background:#001489;color:#fff;font-size:11px}
-    .xlogo.env{background:#1b2a4a;color:#fff}
-    .xlogo.ey{background:#2e2e38;color:#ffe600}
-    .xlogo.apd{background:#7a1f2b;color:#fff}
+      border:1px solid var(--line);background:#fff}
+    .xlogo img{width:100%;height:100%;object-fit:contain;padding:6px}
+    .xlogo.fill{border:none}
+    .xlogo.fill img{object-fit:cover;padding:0}
     .xtitle{font-weight:600;font-size:18px;letter-spacing:-.01em}
     .xtitle span{color:var(--muted);font-weight:500}
     .xsub{color:var(--muted);font-size:14px;margin-top:3px}
@@ -211,7 +206,8 @@
     }
     @media (max-width:620px){
       #topnav .tlinks{display:none}
-      #sidenav,#sidenav.show{left:0;right:0;top:auto;bottom:0;transform:none;opacity:1;pointer-events:auto;display:flex;justify-content:center;padding:0 0 max(12px,env(safe-area-inset-bottom))}
+      #sidenav{display:flex;position:fixed;left:0;right:0;bottom:0;top:auto;z-index:50;justify-content:center;pointer-events:none;padding:0 0 max(12px,env(safe-area-inset-bottom))}
+      .snav{pointer-events:auto}
       .snav{flex-direction:row;border-radius:999px}
       .vind{top:7px}
       main{padding-bottom:72px}
@@ -291,7 +287,7 @@
               <span class="live-badge"><span class="d"></span>Live</span>
               <div class="shot"><img src="shots/tyb.png" alt="Track Your Beans" /></div>
             </div>
-            <div class="meta"><span class="num">01</span><span>Personal finance · 2026</span></div>
+            <div class="meta"><span>Personal finance · 2026</span></div>
             <h3>TYB — Track Your Beans</h3>
             <p class="desc">Expense tracking, savings goals and what-if projections in one place.</p>
             <span class="chip"><b>Replaced</b> my Excel budget</span>
@@ -311,37 +307,37 @@
         <h2 class="reveal">Where I've worked.</h2>
         <ul class="xp reveal">
           <li class="xrow">
-            <span class="xlogo et">ET</span>
+            <span class="xlogo"><img src="logos/emirates-transport.webp" alt="" /></span>
             <div><div class="xtitle">Data Specialist, Transformation <span>· Emirates Transport</span></div><div class="xsub">Business transformation — fleet fuel, maintenance &amp; operations analytics · Dubai</div></div>
             <div class="xdate"><span class="xnow"><span class="d"></span>Now</span></div>
           </li>
           <li class="xrow">
-            <span class="xlogo"><img src="making-today-logo.svg" alt="" /></span>
+            <span class="xlogo fill"><img src="making-today-logo.svg" alt="" /></span>
             <div><div class="xtitle">Chief Operating Officer <span>· Making Today</span></div><div class="xsub">Drove user growth, customer success and data-driven decisions to help scale the platform · Dubai</div></div>
             <div class="xdate">2024 — 25</div>
           </li>
           <li class="xrow">
-            <span class="xlogo lseg">LSEG</span>
+            <span class="xlogo fill"><img src="logos/lseg.png" alt="" /></span>
             <div><div class="xtitle">Business Analyst <span>· London Stock Exchange Group</span></div><div class="xsub">Built enterprise risk &amp; financial dashboards, improving reporting efficiency across global offices</div></div>
             <div class="xdate">2023 — 24</div>
           </li>
           <li class="xrow">
-            <span class="xlogo lseg">LSEG</span>
+            <span class="xlogo fill"><img src="logos/lseg.png" alt="" /></span>
             <div><div class="xtitle">Data Analyst <span>· London Stock Exchange Group</span></div><div class="xsub">FTSE Russell index maintenance via SQL optimisation &amp; automation; classification and IPO tracking</div></div>
             <div class="xdate">2021 — 23</div>
           </li>
           <li class="xrow">
-            <span class="xlogo env">EN</span>
+            <span class="xlogo"><img src="logos/envestnet.png" alt="" /></span>
             <div><div class="xtitle">QA Automation Engineer <span>· Envestnet</span></div><div class="xsub">Automated testing with Selenium &amp; JavaScript; improved efficiency and API integration · Trivandrum</div></div>
             <div class="xdate">2020 — 21</div>
           </li>
           <li class="xrow">
-            <span class="xlogo ey">EY</span>
+            <span class="xlogo fill"><img src="logos/ey.png" alt="" /></span>
             <div><div class="xtitle">Cyber Security Consultant <span>· EY</span></div><div class="xsub">Internship · Thiruvananthapuram</div></div>
             <div class="xdate">2019</div>
           </li>
           <li class="xrow">
-            <span class="xlogo apd">APD</span>
+            <span class="xlogo"><img src="logos/alpha-pure.jpg" alt="" /></span>
             <div><div class="xtitle">Business Operations Lead <span>· Alpha Pure Design</span></div><div class="xsub">Self-employed</div></div>
             <div class="xdate">2018 — 19</div>
           </li>
@@ -475,9 +471,6 @@
         snavLinks.forEach(function(l){ if (l.getAttribute("data-sec") === sec) sideActive = l; });
         moveTo(sideActive);
       }
-      // show scrollspy early, as soon as you leave the very top
-      function onScroll(){ sidenav.classList.toggle("show", window.scrollY > 120); }
-      window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
       ["projects","work","about","running","contact"].forEach(function(id){
         new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) setActive(e.target.id); }); }, { rootMargin: "-45% 0px -50% 0px" }).observe(document.getElementById(id));
       });
@@ -501,7 +494,7 @@
 
     // Strava running card — switch between the three journeys (all unlocked)
     (function () {
-      var fallback = { yearKm:207.9, yearRuns:45, longestKm:13.0, lastRun:{km:6.11,pace:"6:22",date:"2026-12-02"}, allTimeKm:217.9 };
+      var fallback = { yearKm:229, yearRuns:38, longestKm:13.0, lastRun:{km:6.11,pace:"6:22",date:"2026-12-02"}, allTimeKm:239 };
       var STAGES = [
         { name:"UAE",   start:0,      len:558.4, title:"Across the UAE — the E11",   full:"the E11 across the UAE, finishing in Ras Al Khaimah" },
         { name:"India", start:558.4,  len:3214,  title:"Kanyakumari → Kashmir",       full:"the length of India, Kanyakumari to Kashmir (3,214 km)" },
