@@ -32,6 +32,8 @@ http
           ? "image/png"
           : ext === ".pdf"
           ? "application/pdf"
+          : ext === ".webp"
+          ? "image/webp"
           : "application/octet-stream";
       res.writeHead(200, { "Content-Type": type });
       res.end(data);
