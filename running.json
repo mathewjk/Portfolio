@@ -1,19 +1,19 @@
 {
-  "updated": "2026-12-14T17:22:21.794Z",
-  "yearKm": 201.8,
-  "yearRuns": 42,
+  "updated": "2026-12-15T21:38:50.341Z",
+  "yearKm": 203.7,
+  "yearRuns": 43,
   "longestKm": 13,
   "lastRun": {
-    "km": 8.24,
-    "pace": "6:19",
-    "date": "2026-12-12"
+    "km": 1.92,
+    "pace": "5:17",
+    "date": "2026-12-15"
   },
-  "allTimeKm": 211.7,
+  "allTimeKm": 213.6,
   "stage": {
     "name": "UAE",
     "route": "E11, Ghuwaifat to Ras Al Khaimah",
-    "pct": 37.9,
-    "kmLeft": 346.7,
+    "pct": 38.3,
+    "kmLeft": 344.8,
     "completed": []
   }
 }
